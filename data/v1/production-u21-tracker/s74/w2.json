@@ -2,13 +2,31 @@
   "world": "v1",
   "season": 74,
   "week": 2,
-  "scrapedAt": "2026-11-27T20:10:18.930207+00:00",
+  "scrapedAt": "2026-11-30T21:30:11.828648+00:00",
   "countries": [
     {
       "countryId": "AD",
       "name": "Andorra",
       "teamId": "011bb347-3f22-7c9a-8e7a-0056e6fbf7d4",
       "players": [
+        {
+          "playerId": "019a56cf-b9f9-7226-90c2-02415a379955",
+          "name": "Carles Companys",
+          "position": "Center",
+          "dmi": 42483,
+          "gameShape": 5,
+          "salary": 14870,
+          "potential": 9
+        },
+        {
+          "playerId": "019a5698-ac21-7806-95e1-64cf19d8435e",
+          "name": "Carles Querol",
+          "position": "SmallForward",
+          "dmi": 40895,
+          "gameShape": 6,
+          "salary": 9835,
+          "potential": 9
+        },
         {
           "playerId": "019c4e9e-3bb0-723d-9f6e-4d3dced0ee5b",
           "name": "Daniel Obrador",
@@ -37,6 +55,33 @@
           "potential": 6
         },
         {
+          "playerId": "019e467d-f2e9-7d77-9b4d-803497cbe858",
+          "name": "Guillem Baixas",
+          "position": "Center",
+          "dmi": 96915,
+          "gameShape": 7,
+          "salary": 18941,
+          "potential": 7
+        },
+        {
+          "playerId": "019e467c-659e-7079-92e6-23a9ecfd777d",
+          "name": "Jonatan Giró",
+          "position": "PointGuard",
+          "dmi": 125946,
+          "gameShape": 8,
+          "salary": 12769,
+          "potential": 9
+        },
+        {
+          "playerId": "019c4e9d-5ea2-7be8-b95a-c935afbca2e9",
+          "name": "Jordi Guillemó",
+          "position": "PointGuard",
+          "dmi": 113863,
+          "gameShape": 8,
+          "salary": 11429,
+          "potential": 6
+        },
+        {
           "playerId": "019c4ef0-5ea7-73be-b25b-21c825f617e2",
           "name": "Lluís Colobran",
           "position": "Center",
@@ -49,8 +94,8 @@
           "playerId": "019c4f6b-6fba-7b3c-a154-75a8f3194027",
           "name": "Martí Castell",
           "position": "SmallForward",
-          "dmi": 89544,
-          "gameShape": 8,
+          "dmi": 48162,
+          "gameShape": 6,
           "salary": 15082,
           "potential": 8
         },
@@ -62,6 +107,15 @@
           "gameShape": 7,
           "salary": 14251,
           "potential": 8
+        },
+        {
+          "playerId": "019c4f63-bbe5-7891-afa5-2f0dd184b1dc",
+          "name": "Rafel Carles",
+          "position": "PowerForward",
+          "dmi": 49468,
+          "gameShape": 7,
+          "salary": 11494,
+          "potential": 9
         }
       ]
     },
@@ -98,15 +152,6 @@
           "potential": 9
         },
         {
-          "playerId": "019c4e83-b4d0-7110-b266-7df2b2a0f6c8",
-          "name": "Bahadır Vekilov",
-          "position": "PowerForward",
-          "dmi": 50548,
-          "gameShape": 6,
-          "salary": 12781,
-          "potential": 9
-        },
-        {
           "playerId": "019e45af-54f8-7af6-a25a-9a548e24f51a",
           "name": "Baysu Həşimov",
           "position": "PowerForward",
@@ -114,15 +159,6 @@
           "gameShape": 8,
           "salary": 18093,
           "potential": 9
-        },
-        {
-          "playerId": "019e45c6-14e6-7d9a-816a-8f4b6bef23ff",
-          "name": "Elşən Əlibabyev",
-          "position": "ShootingGuard",
-          "dmi": 34533,
-          "gameShape": 5,
-          "salary": 10002,
-          "potential": 8
         },
         {
           "playerId": "019a56d6-d783-7f73-9309-83c3d7baa326",
@@ -143,15 +179,6 @@
           "potential": 9
         },
         {
-          "playerId": "019c4e94-df6e-76e7-9bdd-21cdbf155672",
-          "name": "Geray Musayev",
-          "position": "SmallForward",
-          "dmi": 43962,
-          "gameShape": 7,
-          "salary": 9416,
-          "potential": 9
-        },
-        {
           "playerId": "019a56ea-a59a-7dff-b202-96a45983db44",
           "name": "Həsən Mikayilov",
           "position": "PointGuard",
@@ -159,15 +186,6 @@
           "gameShape": 8,
           "salary": 31771,
           "potential": 10
-        },
-        {
-          "playerId": "019a5675-293a-7ea5-89e2-1b1a8e0b0c30",
-          "name": "Olcay Əlizadə",
-          "position": "PointGuard",
-          "dmi": 54299,
-          "gameShape": 7,
-          "salary": 12632,
-          "potential": 8
         },
         {
           "playerId": "019c4f8f-999a-7f5c-bfd0-292fa3765d09",
@@ -203,24 +221,6 @@
           "dmi": 119091,
           "gameShape": 7,
           "salary": 25718,
-          "potential": 9
-        },
-        {
-          "playerId": "019e45ce-67d4-7d4c-b392-9d631c0c5647",
-          "name": "Xan Muxtarov",
-          "position": "PointGuard",
-          "dmi": 50311,
-          "gameShape": 7,
-          "salary": 10138,
-          "potential": 5
-        },
-        {
-          "playerId": "019c4e4d-1927-7c1a-937c-c94e5f990c1a",
-          "name": "Əfsələddin Alizada",
-          "position": "SmallForward",
-          "dmi": 113032,
-          "gameShape": 8,
-          "salary": 9319,
           "potential": 9
         }
       ]
@@ -542,6 +542,15 @@
           "potential": 8
         },
         {
+          "playerId": "019a4d5a-e214-721a-beac-130ad6b1b668",
+          "name": "Lazar Mićić",
+          "position": "ShootingGuard",
+          "dmi": 251906,
+          "gameShape": 8,
+          "salary": 17870,
+          "potential": 7
+        },
+        {
           "playerId": "019a5676-f6e8-734c-b74a-afc72287a878",
           "name": "Mahir Mucinić",
           "position": "Center",
@@ -799,15 +808,6 @@
       "teamId": "011bb347-3edc-7a7e-b873-c7b8a1a48aff",
       "players": [
         {
-          "playerId": "019bc371-bb2c-7a4a-849a-853c3ffe4f47",
-          "name": "Cao Kunlei",
-          "position": "SmallForward",
-          "dmi": 97370,
-          "gameShape": 7,
-          "salary": 13953,
-          "potential": 9
-        },
-        {
           "playerId": "019984ee-d212-794b-b908-c050c8716027",
           "name": "Chen Tinghua",
           "position": "SmallForward",
@@ -1056,6 +1056,15 @@
           "potential": 10
         },
         {
+          "playerId": "01a03ecb-49de-73b3-850f-aa3f99f34274",
+          "name": "Cab Kapsalakis",
+          "position": "SmallForward",
+          "dmi": 49123,
+          "gameShape": 7,
+          "salary": 10199,
+          "potential": 6
+        },
+        {
           "playerId": "019e45c2-45bb-76a7-83a4-dcda6bb6b802",
           "name": "David Clarke",
           "position": "PointGuard",
@@ -1068,8 +1077,8 @@
           "playerId": "019e4676-0c56-785c-aca8-28783d6d2153",
           "name": "Dick Duguid",
           "position": "PowerForward",
-          "dmi": 59721,
-          "gameShape": 6,
+          "dmi": 48587,
+          "gameShape": 5,
           "salary": 14485,
           "potential": 9
         },
@@ -1077,8 +1086,8 @@
           "playerId": "01a03ee6-c974-7adf-bb75-334fdc97bda5",
           "name": "Don Chelmsford",
           "position": "SmallForward",
-          "dmi": 40937,
-          "gameShape": 7,
+          "dmi": 30060,
+          "gameShape": 6,
           "salary": 9252,
           "potential": 7
         },
@@ -1216,6 +1225,15 @@
           "potential": 9
         },
         {
+          "playerId": "019c4e1e-287b-7d3f-8fde-701f52c2f995",
+          "name": "Kostas Dimitropoulos",
+          "position": "SmallForward",
+          "dmi": 93005,
+          "gameShape": 7,
+          "salary": 14311,
+          "potential": 10
+        },
+        {
           "playerId": "019c4ef5-085c-7e84-988e-7a67d3798bd5",
           "name": "Lisandros Gouninos",
           "position": "PointGuard",
@@ -1252,6 +1270,15 @@
           "potential": 9
         },
         {
+          "playerId": "019c4e01-b270-73cc-a0a1-ab85cce8e5f2",
+          "name": "Renos Kostantelos",
+          "position": "PowerForward",
+          "dmi": 166561,
+          "gameShape": 8,
+          "salary": 13630,
+          "potential": 4
+        },
+        {
           "playerId": "019c4e01-bb47-74d8-a9a9-964af6174619",
           "name": "Rodis Gonidis",
           "position": "PowerForward",
@@ -1286,6 +1313,15 @@
           "gameShape": 8,
           "salary": 25148,
           "potential": 10
+        },
+        {
+          "playerId": "019c4e1c-a36c-7058-8461-885bec951120",
+          "name": "Yiannis Mpriolas",
+          "position": "PointGuard",
+          "dmi": 66577,
+          "gameShape": 7,
+          "salary": 12417,
+          "potential": 6
         }
       ]
     },
@@ -1897,13 +1933,258 @@
       "countryId": "ES",
       "name": "España",
       "teamId": "011bb347-3ede-7aeb-bdbb-30c25d33761d",
-      "players": []
+      "players": [
+        {
+          "playerId": "019be9f7-0669-7918-96fd-497fbd027e2d",
+          "name": "Enrique Caamaño",
+          "position": "SmallForward",
+          "dmi": 184432,
+          "gameShape": 7,
+          "salary": 28056,
+          "potential": 9
+        },
+        {
+          "playerId": "019a0616-6180-72ad-9352-67b6321cf5ca",
+          "name": "Florentino Eduegui",
+          "position": "SmallForward",
+          "dmi": 182703,
+          "gameShape": 8,
+          "salary": 21882,
+          "potential": 10
+        },
+        {
+          "playerId": "019befba-8955-70e7-860b-06c442c3ee8f",
+          "name": "Juan Luis Ledu",
+          "position": "PointGuard",
+          "dmi": 209350,
+          "gameShape": 7,
+          "salary": 27417,
+          "potential": 9
+        },
+        {
+          "playerId": "019a06f4-47a9-71f7-b0e4-3719aaaaf619",
+          "name": "Juan Miguel Chávez",
+          "position": "Center",
+          "dmi": 806158,
+          "gameShape": 8,
+          "salary": 46647,
+          "potential": 9
+        },
+        {
+          "playerId": "019a08e0-be48-7e97-b714-35843c2f0648",
+          "name": "Oscar Queipo",
+          "position": "SmallForward",
+          "dmi": 153301,
+          "gameShape": 7,
+          "salary": 25570,
+          "potential": 10
+        },
+        {
+          "playerId": "019a0640-2554-76ae-a01d-66b5d4396acd",
+          "name": "Pablo Combis",
+          "position": "Center",
+          "dmi": 303790,
+          "gameShape": 7,
+          "salary": 36346,
+          "potential": 9
+        },
+        {
+          "playerId": "019becb1-0c14-734e-a373-fcbe72d52ca4",
+          "name": "Ramón Montes de Oca",
+          "position": "Center",
+          "dmi": 927841,
+          "gameShape": 8,
+          "salary": 51518,
+          "potential": 8
+        },
+        {
+          "playerId": "019beb07-40f1-73c8-b17f-26b4472715c8",
+          "name": "Raúl Gironda",
+          "position": "PowerForward",
+          "dmi": 275064,
+          "gameShape": 7,
+          "salary": 50989,
+          "potential": 9
+        },
+        {
+          "playerId": "019a096e-6188-77c2-99bc-b87686ee08e8",
+          "name": "Seber Elgezabal",
+          "position": "PointGuard",
+          "dmi": 139600,
+          "gameShape": 7,
+          "salary": 25858,
+          "potential": 10
+        },
+        {
+          "playerId": "019beb6e-e214-7562-bb6b-6952e6a5b50a",
+          "name": "Vindio Guzmán Baños",
+          "position": "Center",
+          "dmi": 250754,
+          "gameShape": 7,
+          "salary": 41128,
+          "potential": 7
+        },
+        {
+          "playerId": "019a56c9-4451-76a7-88b4-858c5e2c51fe",
+          "name": "Xorxe Cea",
+          "position": "SmallForward",
+          "dmi": 231635,
+          "gameShape": 8,
+          "salary": 23805,
+          "potential": 7
+        },
+        {
+          "playerId": "019a0b4a-8066-7049-a5f6-e267bb34a6bd",
+          "name": "Zuhaitz Arostegi",
+          "position": "SmallForward",
+          "dmi": 310332,
+          "gameShape": 8,
+          "salary": 26489,
+          "potential": 10
+        },
+        {
+          "playerId": "019a06b0-00d7-7f89-aa04-73d6f94d0cf4",
+          "name": "Ínigo Vasco",
+          "position": "PowerForward",
+          "dmi": 323822,
+          "gameShape": 8,
+          "salary": 30853,
+          "potential": 9
+        }
+      ]
     },
     {
       "countryId": "FR",
       "name": "France",
       "teamId": "011bb347-3ee2-7f52-b112-a12ae0e1cc9d",
-      "players": []
+      "players": [
+        {
+          "playerId": "019a3dc0-3900-7996-adc1-e755dc9b5ee4",
+          "name": "Arnaud Pérez",
+          "position": "Center",
+          "dmi": 613818,
+          "gameShape": 9,
+          "salary": 38114,
+          "potential": 8
+        },
+        {
+          "playerId": "019c1227-df13-70cb-b574-944f7bdc65e1",
+          "name": "Arnaud Rémy",
+          "position": "ShootingGuard",
+          "dmi": 130089,
+          "gameShape": 8,
+          "salary": 20612,
+          "potential": 10
+        },
+        {
+          "playerId": "019a3d09-e8d6-7b17-85a0-ab6e877cbea6",
+          "name": "Charles Fortin",
+          "position": "SmallForward",
+          "dmi": 407087,
+          "gameShape": 8,
+          "salary": 22611,
+          "potential": 8
+        },
+        {
+          "playerId": "019a3c66-1e44-71ed-aea6-b9121dbbf8c7",
+          "name": "Djeloul Hamou",
+          "position": "SmallForward",
+          "dmi": 506896,
+          "gameShape": 8,
+          "salary": 39781,
+          "potential": 9
+        },
+        {
+          "playerId": "019a3df8-26c1-7d9a-bb31-d2b7420d279c",
+          "name": "Franck Reinert",
+          "position": "SmallForward",
+          "dmi": 316690,
+          "gameShape": 9,
+          "salary": 16708,
+          "potential": 9
+        },
+        {
+          "playerId": "019a3f5f-b178-7bba-b148-cd220f4fc875",
+          "name": "Hugues Graillot",
+          "position": "SmallForward",
+          "dmi": 101148,
+          "gameShape": 7,
+          "salary": 18704,
+          "potential": 8
+        },
+        {
+          "playerId": "019c12db-3599-727d-ba9c-5e6fea83d313",
+          "name": "Imer Mouchtaq",
+          "position": "Center",
+          "dmi": 400420,
+          "gameShape": 8,
+          "salary": 35931,
+          "potential": 9
+        },
+        {
+          "playerId": "019a3bc3-c796-7cb7-b227-7468f1a26807",
+          "name": "Jimmy Portalier",
+          "position": "PointGuard",
+          "dmi": 549868,
+          "gameShape": 8,
+          "salary": 47524,
+          "potential": 10
+        },
+        {
+          "playerId": "019a3ddf-17a8-7a83-96c2-ce0d8f138c65",
+          "name": "Julien Vincent",
+          "position": "Center",
+          "dmi": 234332,
+          "gameShape": 8,
+          "salary": 22187,
+          "potential": 10
+        },
+        {
+          "playerId": "019a3e75-cf38-7f2c-a3b7-75949bfaabee",
+          "name": "Jérémy Guillaume",
+          "position": "PointGuard",
+          "dmi": 448292,
+          "gameShape": 9,
+          "salary": 22614,
+          "potential": 9
+        },
+        {
+          "playerId": "019c1233-af1f-742c-b397-da54ab25efe3",
+          "name": "Nicolas Dubos",
+          "position": "PowerForward",
+          "dmi": 484270,
+          "gameShape": 8,
+          "salary": 39037,
+          "potential": 8
+        },
+        {
+          "playerId": "019a46a0-666a-794a-8fe7-28f4de13ee9d",
+          "name": "Nicolas Lefeuvre",
+          "position": "SmallForward",
+          "dmi": 681755,
+          "gameShape": 9,
+          "salary": 34358,
+          "potential": 9
+        },
+        {
+          "playerId": "019a3cee-abe7-74bb-9229-3c953f7497b0",
+          "name": "Patrice Sautreuil",
+          "position": "Center",
+          "dmi": 697464,
+          "gameShape": 8,
+          "salary": 78017,
+          "potential": 10
+        },
+        {
+          "playerId": "019a3cfc-1be2-7196-a6bb-2a63b166b035",
+          "name": "Sébastien Sénès",
+          "position": "SmallForward",
+          "dmi": 353573,
+          "gameShape": 9,
+          "salary": 20555,
+          "potential": 8
+        }
+      ]
     },
     {
       "countryId": "AM",
@@ -2107,6 +2388,15 @@
           "potential": 9
         },
         {
+          "playerId": "019a470b-81a9-7983-956a-3e53acfc7056",
+          "name": "Ermis Remoundos",
+          "position": "PowerForward",
+          "dmi": 161686,
+          "gameShape": 9,
+          "salary": 11265,
+          "potential": 9
+        },
+        {
           "playerId": "019c231b-6bdc-71c4-873e-449fd7b0c0c4",
           "name": "Fanis Manoukarakis",
           "position": "PointGuard",
@@ -2132,6 +2422,15 @@
           "gameShape": 7,
           "salary": 31959,
           "potential": 8
+        },
+        {
+          "playerId": "019a46f3-2494-72c0-a4dc-7eaca2d4a90a",
+          "name": "Kostas Panagoulias",
+          "position": "PowerForward",
+          "dmi": 166971,
+          "gameShape": 8,
+          "salary": 12950,
+          "potential": 9
         },
         {
           "playerId": "019a46f2-6a98-781f-9ab5-6ed240fc91bb",
@@ -2204,15 +2503,6 @@
           "gameShape": 7,
           "salary": 25808,
           "potential": 10
-        },
-        {
-          "playerId": "019c23fc-6634-7f4f-8337-7fd8886c5930",
-          "name": "Yiorgos Masourakis",
-          "position": "PointGuard",
-          "dmi": 91947,
-          "gameShape": 5,
-          "salary": 26225,
-          "potential": 9
         }
       ]
     },
@@ -2439,7 +2729,7 @@
           "playerId": "019c4f07-21b8-7433-bde8-f1ceed1a0970",
           "name": "Moša Pantić",
           "position": "Center",
-          "dmi": 68575,
+          "dmi": 64495,
           "gameShape": 5,
           "salary": 19843,
           "potential": 9
@@ -2817,13 +3107,13 @@
           "potential": 9
         },
         {
-          "playerId": "019b056b-6656-7ce2-a00c-9b2bf9070606",
-          "name": "Benedetto Prestipino",
-          "position": "PointGuard",
-          "dmi": 158975,
-          "gameShape": 7,
-          "salary": 25571,
-          "potential": 7
+          "playerId": "019a27e2-43dc-7cb3-a816-36face0be8e8",
+          "name": "Andrea Cola",
+          "position": "Center",
+          "dmi": 1372308,
+          "gameShape": 8,
+          "salary": 73917,
+          "potential": 9
         },
         {
           "playerId": "019a276b-24e6-7255-afb7-b9a79c4d77ec",
@@ -2859,15 +3149,6 @@
           "dmi": 203880,
           "gameShape": 8,
           "salary": 25983,
-          "potential": 10
-        },
-        {
-          "playerId": "019a293a-8dbb-75ff-9530-b1f0817fb46c",
-          "name": "Gian Domenico Militello",
-          "position": "Center",
-          "dmi": 453888,
-          "gameShape": 5,
-          "salary": 82301,
           "potential": 10
         },
         {
@@ -2925,15 +3206,6 @@
           "potential": 10
         },
         {
-          "playerId": "019a28fc-1678-7d33-8f4b-31fcb2f46be7",
-          "name": "Torquato Nigro",
-          "position": "SmallForward",
-          "dmi": 157399,
-          "gameShape": 7,
-          "salary": 23106,
-          "potential": 10
-        },
-        {
           "playerId": "019a29ec-2540-7f50-8138-d5cb6bc7c561",
           "name": "Ugo Fusaro",
           "position": "Center",
@@ -2941,15 +3213,6 @@
           "gameShape": 7,
           "salary": 85024,
           "potential": 9
-        },
-        {
-          "playerId": "019c091c-0c77-78cb-8794-6dfcfbc50694",
-          "name": "Yuri Dimartino",
-          "position": "PointGuard",
-          "dmi": 136188,
-          "gameShape": 6,
-          "salary": 32868,
-          "potential": 8
         }
       ]
     },
@@ -2959,15 +3222,6 @@
       "teamId": "011bb347-3f05-7026-ac06-160f6a8e1be5",
       "players": [
         {
-          "playerId": "019c4728-7be9-78df-9c32-5d59f1698ad4",
-          "name": "Antons Raminš",
-          "position": "Center",
-          "dmi": 59900,
-          "gameShape": 6,
-          "salary": 14215,
-          "potential": 9
-        },
-        {
           "playerId": "019e455c-de58-7e44-80dc-ccc9c414ea9d",
           "name": "Arturs Eidinš",
           "position": "Center",
@@ -2975,15 +3229,6 @@
           "gameShape": 8,
           "salary": 30664,
           "potential": 9
-        },
-        {
-          "playerId": "019c4ecf-5095-7d45-a3b8-0184c3a73a88",
-          "name": "Austris Šteins-Akmentinš",
-          "position": "SmallForward",
-          "dmi": 84649,
-          "gameShape": 7,
-          "salary": 14374,
-          "potential": 10
         },
         {
           "playerId": "019c471c-ae6d-7790-9616-e61082b8436b",
@@ -3013,6 +3258,15 @@
           "potential": 7
         },
         {
+          "playerId": "019c4723-2eb8-7c4f-b4ca-a087314a1ef8",
+          "name": "Henriks Simanis",
+          "position": "SmallForward",
+          "dmi": 173547,
+          "gameShape": 8,
+          "salary": 13376,
+          "potential": 9
+        },
+        {
           "playerId": "019c4723-91c8-75e3-8ef5-cd7efa8cb287",
           "name": "Intars Staris",
           "position": "Center",
@@ -3031,15 +3285,6 @@
           "potential": 8
         },
         {
-          "playerId": "019c4725-45ab-7711-bdcf-77add6be491f",
-          "name": "Juris Bilmanis",
-          "position": "Center",
-          "dmi": 102892,
-          "gameShape": 8,
-          "salary": 11479,
-          "potential": 9
-        },
-        {
           "playerId": "019c4ea3-963e-775f-987a-5424ded8da98",
           "name": "Kristaps Miezitis",
           "position": "SmallForward",
@@ -3056,6 +3301,15 @@
           "gameShape": 8,
           "salary": 19564,
           "potential": 8
+        },
+        {
+          "playerId": "019a4eff-5698-7ec4-a2df-fa395b398f4c",
+          "name": "Oļģerts Baltrunkis",
+          "position": "Center",
+          "dmi": 89298,
+          "gameShape": 7,
+          "salary": 15872,
+          "potential": 7
         },
         {
           "playerId": "019c4721-6705-7b10-99a7-23b232544821",
@@ -3146,15 +3400,6 @@
           "potential": 7
         },
         {
-          "playerId": "019e3a81-dfec-78c3-a6af-895f09772b04",
-          "name": "Artiomas Filipovskis",
-          "position": "Center",
-          "dmi": 34881,
-          "gameShape": 8,
-          "salary": 3235,
-          "potential": 9
-        },
-        {
           "playerId": "019c40b5-b905-7e5a-98db-5c12b83e7dc1",
           "name": "Augantas Iršėnas",
           "position": "ShootingGuard",
@@ -3225,15 +3470,6 @@
           "gameShape": 6,
           "salary": 31925,
           "potential": 9
-        },
-        {
-          "playerId": "019e3aa8-031f-75c4-b0b4-45a26d1b20a6",
-          "name": "Tomasz Błędowski",
-          "position": "PointGuard",
-          "dmi": 27160,
-          "gameShape": 8,
-          "salary": 4660,
-          "potential": 8
         },
         {
           "playerId": "019c409f-ad48-7d19-952e-9494140b7fa2",
@@ -3536,6 +3772,15 @@
           "gameShape": 8,
           "salary": 112106,
           "potential": 9
+        },
+        {
+          "playerId": "019a4f8f-3480-7cd7-b404-866a24825618",
+          "name": "Tihamér Filep",
+          "position": "PointGuard",
+          "dmi": 147884,
+          "gameShape": 7,
+          "salary": 23033,
+          "potential": 10
         },
         {
           "playerId": "019a4f8c-01b1-7519-a5f8-ecfda453d030",
@@ -4088,6 +4333,15 @@
           "potential": 8
         },
         {
+          "playerId": "019c3e90-0c73-7e86-b24d-8055187930b1",
+          "name": "Henri Giesen",
+          "position": "PointGuard",
+          "dmi": 61405,
+          "gameShape": 7,
+          "salary": 13634,
+          "potential": 9
+        },
+        {
           "playerId": "019e39a6-ed01-781e-bf70-d917756cf484",
           "name": "Jobias Graas",
           "position": "PointGuard",
@@ -4158,13 +4412,112 @@
       "teamId": "011bb347-3ef1-7a15-86ad-e4b1d7a1a33e",
       "players": [
         {
-          "playerId": "01a1cd75-8331-7777-8dbd-08630ae1f0e2",
-          "name": "Jon Erik Skjelvik",
+          "playerId": "019e45eb-810b-7c38-9ccf-4f794b589372",
+          "name": "Bendik Lindstad",
           "position": "PowerForward",
-          "dmi": 7626,
-          "gameShape": 5,
-          "salary": 2944,
+          "dmi": 436596,
+          "gameShape": 8,
+          "salary": 25500,
           "potential": 7
+        },
+        {
+          "playerId": "019c4e9b-9bad-7078-9f78-ffbde70aca6e",
+          "name": "Gøran Sæther",
+          "position": "PointGuard",
+          "dmi": 35035,
+          "gameShape": 6,
+          "salary": 10553,
+          "potential": 9
+        },
+        {
+          "playerId": "019a4cb6-18bd-75bf-ad26-d1f71d5b3258",
+          "name": "Harald Martin Nordberg",
+          "position": "SmallForward",
+          "dmi": 142220,
+          "gameShape": 7,
+          "salary": 19507,
+          "potential": 7
+        },
+        {
+          "playerId": "019c4eea-2fe2-765f-96ad-4a2924cba6a2",
+          "name": "Idar Buseth",
+          "position": "Center",
+          "dmi": 172804,
+          "gameShape": 7,
+          "salary": 26233,
+          "potential": 8
+        },
+        {
+          "playerId": "019c429a-c534-7d2b-a92f-fe352eacaa12",
+          "name": "Jon-Ove Ryen",
+          "position": "SmallForward",
+          "dmi": 120069,
+          "gameShape": 8,
+          "salary": 13432,
+          "potential": 9
+        },
+        {
+          "playerId": "019a4cb5-e258-7942-a7c1-2fff2e7cad10",
+          "name": "Karl Solheim",
+          "position": "PowerForward",
+          "dmi": 26694,
+          "gameShape": 5,
+          "salary": 9472,
+          "potential": 10
+        },
+        {
+          "playerId": "019c429d-4000-7c90-baa4-787af61994db",
+          "name": "Kjell Urstad",
+          "position": "SmallForward",
+          "dmi": 81348,
+          "gameShape": 7,
+          "salary": 11318,
+          "potential": 9
+        },
+        {
+          "playerId": "019c4e7e-d60c-7409-8c5b-e478b55445bb",
+          "name": "Kåre Hauge",
+          "position": "PowerForward",
+          "dmi": 59861,
+          "gameShape": 6,
+          "salary": 13615,
+          "potential": 8
+        },
+        {
+          "playerId": "019c4e91-0118-7ee5-a3ac-de8c2b76d0f7",
+          "name": "Leif Ludvig Gustavsen",
+          "position": "ShootingGuard",
+          "dmi": 61496,
+          "gameShape": 5,
+          "salary": 17100,
+          "potential": 8
+        },
+        {
+          "playerId": "019c4f01-04a3-79b1-ac5e-035e1bb8b58f",
+          "name": "Morten Trædal",
+          "position": "PointGuard",
+          "dmi": 123470,
+          "gameShape": 8,
+          "salary": 13809,
+          "potential": 10
+        },
+        {
+          "playerId": "019a56b3-549b-780a-a2ab-74005c26f339",
+          "name": "Per Damgaard",
+          "position": "PointGuard",
+          "dmi": 54953,
+          "gameShape": 7,
+          "salary": 10816,
+          "potential": 10
+        },
+        {
+          "playerId": "019a4cb4-e47d-7b0f-8d35-8a2259c2a7c3",
+          "name": "Randulf Skram",
+          "position": "ShootingGuard",
+          "dmi": 122297,
+          "gameShape": 8,
+          "salary": 12479,
+          "potential": 9
         }
       ]
     },
@@ -4249,8 +4602,8 @@
           "playerId": "019c499b-a6a5-7ac1-950c-04713ea3c127",
           "name": "Jerzy Kominiak",
           "position": "SmallForward",
-          "dmi": 245085,
-          "gameShape": 8,
+          "dmi": 108766,
+          "gameShape": 5,
           "salary": 28219,
           "potential": 10
         },
@@ -4458,15 +4811,6 @@
           "potential": 9
         },
         {
-          "playerId": "01a03a3a-fbf6-7288-bade-49b8776b58a9",
-          "name": "Dimitrie Murgu",
-          "position": "PowerForward",
-          "dmi": 43203,
-          "gameShape": 6,
-          "salary": 14202,
-          "potential": 7
-        },
-        {
           "playerId": "019a5321-be40-7bd7-a900-e3284fc28c44",
           "name": "Gheorghe Selymes",
           "position": "Center",
@@ -4503,15 +4847,6 @@
           "potential": 9
         },
         {
-          "playerId": "01a03a3d-34b5-7769-a6ec-028df3d218fc",
-          "name": "Iulian Petre",
-          "position": "ShootingGuard",
-          "dmi": 68138,
-          "gameShape": 8,
-          "salary": 9399,
-          "potential": 9
-        },
-        {
           "playerId": "019a5323-a63a-7e74-be2b-13cb25bc0cc6",
           "name": "Mihuț Popa",
           "position": "ShootingGuard",
@@ -4519,15 +4854,6 @@
           "gameShape": 8,
           "salary": 14828,
           "potential": 8
-        },
-        {
-          "playerId": "019c4ab6-c2a3-7def-b5da-2ed902310dff",
-          "name": "Miticã Dobrescu",
-          "position": "Center",
-          "dmi": 73670,
-          "gameShape": 6,
-          "salary": 17593,
-          "potential": 7
         },
         {
           "playerId": "019c4abb-7153-7218-8cee-f468775fa462",
@@ -4893,15 +5219,6 @@
       "teamId": "011bb347-3ef3-77a8-96eb-f3464feffbf8",
       "players": [
         {
-          "playerId": "019c42f3-6b2f-71bf-b6b4-36d1e50f3404",
-          "name": "Aaron Rindisbacher",
-          "position": "Center",
-          "dmi": 187133,
-          "gameShape": 7,
-          "salary": 34113,
-          "potential": 9
-        },
-        {
           "playerId": "019c42f0-47c5-7113-93a4-74c14428482b",
           "name": "Alois Rindlisbacher",
           "position": "PointGuard",
@@ -4936,15 +5253,6 @@
           "gameShape": 7,
           "salary": 43857,
           "potential": 10
-        },
-        {
-          "playerId": "019a4cd7-dd6d-7bac-85ce-7489c2609c05",
-          "name": "Hubert Bröcking",
-          "position": "PointGuard",
-          "dmi": 61661,
-          "gameShape": 5,
-          "salary": 15792,
-          "potential": 8
         },
         {
           "playerId": "019c42f3-1bd6-7e06-b7f2-7a15a87db16a",
@@ -4983,15 +5291,6 @@
           "potential": 9
         },
         {
-          "playerId": "019e3bf5-df41-7a73-990c-c04c36b7e285",
-          "name": "Michaël Lépinay",
-          "position": "PowerForward",
-          "dmi": 107682,
-          "gameShape": 7,
-          "salary": 23056,
-          "potential": 9
-        },
-        {
           "playerId": "019c42f5-aa78-748a-8796-b199b910e804",
           "name": "Ortlieb Zipperlen",
           "position": "Center",
@@ -5025,24 +5324,6 @@
           "dmi": 151026,
           "gameShape": 7,
           "salary": 23773,
-          "potential": 9
-        },
-        {
-          "playerId": "019c42ee-1c52-7c1f-9550-afaca56efb74",
-          "name": "Werner Habenicht",
-          "position": "Center",
-          "dmi": 93910,
-          "gameShape": 7,
-          "salary": 16020,
-          "potential": 7
-        },
-        {
-          "playerId": "019c42f5-01da-7218-8244-dd9d52c21af9",
-          "name": "Wisi Neugebauer",
-          "position": "ShootingGuard",
-          "dmi": 60328,
-          "gameShape": 6,
-          "salary": 15328,
           "potential": 9
         }
       ]
@@ -5382,6 +5663,15 @@
           "potential": 9
         },
         {
+          "playerId": "019a539b-40c2-7565-b0cf-8e72528f9124",
+          "name": "Branko Bošnjak",
+          "position": "ShootingGuard",
+          "dmi": 147886,
+          "gameShape": 8,
+          "salary": 11043,
+          "potential": 7
+        },
+        {
           "playerId": "019a538d-6cda-74e3-b23b-20f939be3827",
           "name": "Darjan Aljančič",
           "position": "Center",
@@ -5416,6 +5706,15 @@
           "gameShape": 5,
           "salary": 28933,
           "potential": 7
+        },
+        {
+          "playerId": "019c4b34-90b0-777e-be09-6ab39fedbc01",
+          "name": "Kristijan Kapl",
+          "position": "PointGuard",
+          "dmi": 210184,
+          "gameShape": 8,
+          "salary": 22973,
+          "potential": 6
         },
         {
           "playerId": "019c4b2e-c2b6-77ef-9814-b8f0e03fad93",
@@ -5461,6 +5760,15 @@
           "gameShape": 7,
           "salary": 65716,
           "potential": 10
+        },
+        {
+          "playerId": "019c4b31-bd83-73b2-8ae3-47b7ab3af107",
+          "name": "Tim Zorec",
+          "position": "ShootingGuard",
+          "dmi": 80567,
+          "gameShape": 7,
+          "salary": 16994,
+          "potential": 9
         }
       ]
     },
@@ -5621,13 +5929,13 @@
           "potential": 9
         },
         {
-          "playerId": "019c4318-7576-7210-92d0-22f3d961f711",
-          "name": "Dragan Lambulić",
-          "position": "PowerForward",
-          "dmi": 184754,
-          "gameShape": 7,
-          "salary": 26446,
-          "potential": 8
+          "playerId": "019c4316-8586-7850-a323-d02ce2e96778",
+          "name": "Dejan Kežman",
+          "position": "PointGuard",
+          "dmi": 204272,
+          "gameShape": 8,
+          "salary": 16970,
+          "potential": 9
         },
         {
           "playerId": "019a4cf3-e560-720f-9ca6-52231c1b66f2",
@@ -5648,6 +5956,15 @@
           "potential": 8
         },
         {
+          "playerId": "019a4cf3-ca2d-776b-848d-054af4e0a056",
+          "name": "Goran Mrnjavčević",
+          "position": "PointGuard",
+          "dmi": 134507,
+          "gameShape": 7,
+          "salary": 21282,
+          "potential": 9
+        },
+        {
           "playerId": "019a4cec-1acc-7da0-8c2a-82fcfb072986",
           "name": "Lazar Vlastimirović",
           "position": "Center",
@@ -5657,31 +5974,13 @@
           "potential": 9
         },
         {
-          "playerId": "019c4316-7b9b-762f-ae93-6c5cbbe349cc",
-          "name": "Milan Koturović",
-          "position": "PowerForward",
-          "dmi": 95033,
+          "playerId": "019a4cf4-24d7-75dd-9c0f-c72830c930e6",
+          "name": "Radivoje Cuković",
+          "position": "Center",
+          "dmi": 240758,
           "gameShape": 7,
-          "salary": 17512,
+          "salary": 42749,
           "potential": 8
-        },
-        {
-          "playerId": "01a03474-6288-7135-983d-c65cbb36bb7b",
-          "name": "Márton Angyal",
-          "position": "PowerForward",
-          "dmi": 38670,
-          "gameShape": 6,
-          "salary": 11208,
-          "potential": 8
-        },
-        {
-          "playerId": "019c432a-2a4e-77ba-9835-58049febfca6",
-          "name": "Nikola Pokrajac",
-          "position": "PointGuard",
-          "dmi": 174243,
-          "gameShape": 7,
-          "salary": 34869,
-          "potential": 10
         },
         {
           "playerId": "019c431e-6cf0-7055-a7eb-4371cf15cd3f",
@@ -5691,6 +5990,24 @@
           "gameShape": 7,
           "salary": 21523,
           "potential": 11
+        },
+        {
+          "playerId": "019c4337-56a9-7bdf-8c89-b3d3dfab9094",
+          "name": "Vahid Pjanić",
+          "position": "SmallForward",
+          "dmi": 89909,
+          "gameShape": 7,
+          "salary": 20199,
+          "potential": 8
+        },
+        {
+          "playerId": "019a4cf5-19a1-7ccd-af0d-f5b560d70e71",
+          "name": "Vladimir Protić",
+          "position": "PointGuard",
+          "dmi": 53469,
+          "gameShape": 5,
+          "salary": 15026,
+          "potential": 10
         },
         {
           "playerId": "019c432f-96ec-7002-bebf-0e32a4a8381f",
@@ -5711,13 +6028,13 @@
           "potential": 8
         },
         {
-          "playerId": "019c4332-ffc4-79ec-8333-fa10bb3df6e2",
-          "name": "Zoran Šestić",
-          "position": "SmallForward",
-          "dmi": 130900,
+          "playerId": "019c4326-a3b4-7335-9e23-78390e8738d9",
+          "name": "Zoran Milatović",
+          "position": "PointGuard",
+          "dmi": 148982,
           "gameShape": 7,
-          "salary": 21783,
-          "potential": 8
+          "salary": 22621,
+          "potential": 7
         }
       ]
     },
@@ -5725,7 +6042,116 @@
       "countryId": "FI",
       "name": "Suomi",
       "teamId": "011bb347-3f1c-7dc3-832f-a90941dab5b2",
-      "players": []
+      "players": [
+        {
+          "playerId": "019a543a-901c-794d-94ae-ff4c514110d5",
+          "name": "Andrian Khitrin",
+          "position": "SmallForward",
+          "dmi": 90571,
+          "gameShape": 7,
+          "salary": 17435,
+          "potential": 9
+        },
+        {
+          "playerId": "019a543f-f555-78ad-94e8-da0f96d129cc",
+          "name": "Antero Kantonen",
+          "position": "SmallForward",
+          "dmi": 181518,
+          "gameShape": 8,
+          "salary": 26550,
+          "potential": 10
+        },
+        {
+          "playerId": "019c4bfa-b1ff-7c13-b831-daae161c761a",
+          "name": "Antti Hukkanen",
+          "position": "PointGuard",
+          "dmi": 221969,
+          "gameShape": 8,
+          "salary": 19690,
+          "potential": 9
+        },
+        {
+          "playerId": "019a542d-8af9-7eef-8910-a7000e574b65",
+          "name": "George Jokisalo",
+          "position": "Center",
+          "dmi": 570897,
+          "gameShape": 7,
+          "salary": 77444,
+          "potential": 9
+        },
+        {
+          "playerId": "019a5430-c60e-7664-9ff4-3a5eeab493f2",
+          "name": "Heikki Sarahete",
+          "position": "Center",
+          "dmi": 710747,
+          "gameShape": 8,
+          "salary": 76339,
+          "potential": 10
+        },
+        {
+          "playerId": "019c4bf6-8e00-700c-b705-c6106ffdacd0",
+          "name": "Jari Kaipio",
+          "position": "PointGuard",
+          "dmi": 111990,
+          "gameShape": 7,
+          "salary": 18881,
+          "potential": 9
+        },
+        {
+          "playerId": "019c4edf-f691-74c3-9136-26d19c951319",
+          "name": "Juhani Nortimo",
+          "position": "PointGuard",
+          "dmi": 294302,
+          "gameShape": 8,
+          "salary": 17045,
+          "potential": 7
+        },
+        {
+          "playerId": "019a5438-65f7-729c-ab8a-ebdd0661bac8",
+          "name": "Jussi Tossavainen",
+          "position": "SmallForward",
+          "dmi": 200562,
+          "gameShape": 7,
+          "salary": 34352,
+          "potential": 9
+        },
+        {
+          "playerId": "019a542d-619f-7e3d-91dc-e46ddc0fde72",
+          "name": "Mikko Rautavuori",
+          "position": "Center",
+          "dmi": 429090,
+          "gameShape": 7,
+          "salary": 67642,
+          "potential": 8
+        },
+        {
+          "playerId": "019a5430-e723-7b9a-9891-ea3c9cd623ae",
+          "name": "Olli Kukkola",
+          "position": "SmallForward",
+          "dmi": 191140,
+          "gameShape": 8,
+          "salary": 18400,
+          "potential": 8
+        },
+        {
+          "playerId": "019a5433-e853-7011-9bf8-c8d17ce0a3de",
+          "name": "Peter Carlsson",
+          "position": "Center",
+          "dmi": 543987,
+          "gameShape": 8,
+          "salary": 43400,
+          "potential": 9
+        },
+        {
+          "playerId": "019c4c08-e5af-7870-9d2d-3927021fb1de",
+          "name": "Tommy Ingelen",
+          "position": "Center",
+          "dmi": 203380,
+          "gameShape": 7,
+          "salary": 31179,
+          "potential": 7
+        }
+      ]
     },
     {
       "countryId": "SE",
@@ -6071,15 +6497,6 @@
           "potential": 9
         },
         {
-          "playerId": "019a018a-68d7-7c52-842b-ab7192ff5529",
-          "name": "Gani Sarizambak",
-          "position": "PointGuard",
-          "dmi": 124503,
-          "gameShape": 6,
-          "salary": 22282,
-          "potential": 9
-        },
-        {
           "playerId": "019be0c8-4d1f-787c-aadc-2f5b6ccc6eb2",
           "name": "Halil Ibrahim Çevik",
           "position": "ShootingGuard",
@@ -6096,6 +6513,15 @@
           "gameShape": 7,
           "salary": 10471,
           "potential": 7
+        },
+        {
+          "playerId": "019a0125-7281-7379-9e92-ed81d87bb3d6",
+          "name": "Kerim Algim",
+          "position": "PointGuard",
+          "dmi": 177895,
+          "gameShape": 8,
+          "salary": 20780,
+          "potential": 9
         },
         {
           "playerId": "019a0031-080d-7469-93f7-351f82fb240e",
@@ -6159,6 +6585,15 @@
       "teamId": "011bb347-3ef8-73df-a659-a79fff1a73ad",
       "players": [
         {
+          "playerId": "019c43e0-3a44-7d31-a95f-1b733c30732e",
+          "name": "Andriy Bashlay",
+          "position": "Center",
+          "dmi": 160028,
+          "gameShape": 7,
+          "salary": 28345,
+          "potential": 10
+        },
+        {
           "playerId": "019a4d4a-33dd-787a-8fe3-47eb95b438cc",
           "name": "Dmytro Sharov",
           "position": "PointGuard",
@@ -6166,6 +6601,24 @@
           "gameShape": 8,
           "salary": 18592,
           "potential": 7
+        },
+        {
+          "playerId": "019c43e7-8ce7-709a-a12b-0cb0eda70864",
+          "name": "Dumitru Sutula",
+          "position": "PowerForward",
+          "dmi": 70552,
+          "gameShape": 7,
+          "salary": 14824,
+          "potential": 10
+        },
+        {
+          "playerId": "019a5691-2178-740a-8804-30ece08bccc2",
+          "name": "Klim Oshipko",
+          "position": "PointGuard",
+          "dmi": 102407,
+          "gameShape": 7,
+          "salary": 17235,
+          "potential": 10
         },
         {
           "playerId": "019a4d47-b029-79fe-b8d6-fe62047638b0",
@@ -6193,6 +6646,15 @@
           "gameShape": 8,
           "salary": 17765,
           "potential": 9
+        },
+        {
+          "playerId": "019c43e7-d255-7520-9b86-1a8d75d1cc52",
+          "name": "Radomyr Kopzyuh",
+          "position": "PointGuard",
+          "dmi": 92036,
+          "gameShape": 7,
+          "salary": 18931,
+          "potential": 7
         },
         {
           "playerId": "019a4d47-9e07-7c19-a093-45d8cd16c854",
@@ -6238,15 +6700,6 @@
       "teamId": "011bb347-3ed8-7818-8c16-b85be550c0a5",
       "players": [
         {
-          "playerId": "01988ef8-f99f-7daa-90d7-9c41479c50ca",
-          "name": "Armand Massé",
-          "position": "Center",
-          "dmi": 284228,
-          "gameShape": 8,
-          "salary": 27694,
-          "potential": 9
-        },
-        {
           "playerId": "01989225-f80c-7b79-903d-9a45a021863b",
           "name": "Arthur Miaque",
           "position": "Center",
@@ -6283,12 +6736,12 @@
           "potential": 10
         },
         {
-          "playerId": "019b3ee7-1bbc-792c-ab74-9a6750ef38fb",
-          "name": "Eric Bosh",
-          "position": "Center",
-          "dmi": 230774,
-          "gameShape": 6,
-          "salary": 60104,
+          "playerId": "019a5692-cd92-7eff-9689-b80eaaf2ce78",
+          "name": "Homer Flood",
+          "position": "PointGuard",
+          "dmi": 219324,
+          "gameShape": 8,
+          "salary": 19881,
           "potential": 9
         },
         {
@@ -6301,13 +6754,13 @@
           "potential": 8
         },
         {
-          "playerId": "01988fb4-e9f7-7f4c-8d88-c01ccac5d8f3",
-          "name": "Kraig Holton",
+          "playerId": "019b3686-e151-75a7-823e-5d552e37c696",
+          "name": "Joseph Hurley",
           "position": "Center",
-          "dmi": 520907,
-          "gameShape": 5,
-          "salary": 113606,
-          "potential": 9
+          "dmi": 372128,
+          "gameShape": 9,
+          "salary": 22515,
+          "potential": 8
         },
         {
           "playerId": "0198963d-5bc1-7df6-994e-58faab8c95dc",
@@ -6326,6 +6779,15 @@
           "gameShape": 8,
           "salary": 22592,
           "potential": 10
+        },
+        {
+          "playerId": "019b41ff-d5b1-7cbe-a314-df95e734167b",
+          "name": "Michael Fraley",
+          "position": "Center",
+          "dmi": 305346,
+          "gameShape": 7,
+          "salary": 42496,
+          "potential": 9
         },
         {
           "playerId": "01989126-74e3-7392-af81-fdb978f510d3",
