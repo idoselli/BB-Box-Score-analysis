@@ -5,11 +5,11 @@
 <p class="home-intro">Your BuzzerBeater scouting desk</p>
 {% include 'beta/_match_hero.html' %}
 <section class="card account-card" aria-labelledby="connection-title">
-  <div><h2 id="connection-title">Your BuzzerBeater connection</h2>{% if connected %}<p>Signed in as <strong>{{ me.username }}</strong></p>{% else %}<p>Connect your account to build live reports.</p>{% endif %}</div>
+  <div><h2 id="connection-title">Your BuzzerBeater connection</h2>{% if connected %}<p>Signed in as <strong>{{ me.username }}</strong></p>{% elif configured %}<p>Connect your account to build live reports.</p>{% else %}<p>{{ oauth_setup_message }}</p>{% endif %}</div>
   <div class="account-actions">
   {% if connected %}<form action="{{ url_for('beta_v1.oauth_logout') }}" method="post"><input type="hidden" name="csrf" value="{{ csrf|default('') }}"><button class="secondary">Disconnect account</button></form>
   {% elif configured %}<a class="button" href="{{ url_for('beta_v1.oauth_start',feature='public') }}">Sign in with BuzzerBeater</a>
-  {% else %}<span class="muted">BuzzerBeater sign-in is being set up.</span>{% endif %}
+  {% else %}<a class="button secondary" href="{{ url_for('beta_v1.home') }}">Check again</a>{% endif %}
   </div>
   {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
   {% if connected and configured %}<div class="row scope-links"><a class="button secondary" href="{{ url_for('beta_v1.oauth_start',feature='training') }}">Connect club training</a><a class="button secondary" href="{{ url_for('beta_v1.oauth_start',feature='national') }}">Connect national squad</a><a class="button secondary" href="{{ url_for('beta_v1.oauth_start',feature='market') }}">Connect market</a></div>{% endif %}

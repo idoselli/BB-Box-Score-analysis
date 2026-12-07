@@ -134,12 +134,13 @@ class MultiParityTests(unittest.TestCase):
         self.assertIn('/static/legacy-beta-theme.css',html)
         self.assertNotIn('name="password"',html)
         self.assertIn('/beta/export-multi',html)
+        self.assertIn('On / Off time',html)
 
     def mixed_onoff_report(self):
         report=self.report()
         second=deepcopy(report['matches'][0]);second['matchId']='99999999-1111-4111-8111-111111111111'
         report['matches'].append(second);report['usedMatches']=2
-        r={'status':'validated','positionsValidated':False,'timingValidated':False,
+        r={'status':'validated','positionsValidated':False,'timingValidated':False,'stints':[{'to':2880}],
            'players':{PLAYER_ID:{'seconds':1790,'teamOn':{'m':4,'a':10},'teamOff':{'m':2,'a':5},
                                  'teamDefOn':{'m':3,'a':8},'teamDefOff':{'m':1,'a':4}}}}
         report['eventReports'][0]['reconstruction']=r
@@ -155,6 +156,7 @@ class MultiParityTests(unittest.TestCase):
         self.assertEqual(defense['teamDefOff'],{'m':1,'a':4})
         for row in (offense,defense):
             self.assertEqual((row['onoff_games'],row['onoff_total']),(1,2))
+            self.assertEqual(row['onoff_seconds'],{'on':1790,'off':1090})
             self.assertFalse(row['lineup_valid'])
             self.assertEqual(row['onoff_missing'],[report['matches'][1]['matchId']])
         nba=view['nba_dashboard']['players']
@@ -169,6 +171,7 @@ class MultiParityTests(unittest.TestCase):
     def test_no_valid_matches_keeps_onoff_unavailable_with_zero_coverage(self):
         view=presentation(self.report())
         self.assertIsNone(view['matchup'][0]['teamOn'])
+        self.assertIsNone(view['matchup'][0]['onoff_seconds'])
         self.assertEqual(view['matchup'][0]['onoff_games'],0)
         self.assertEqual(view['matchup'][0]['onoff_total'],1)
 

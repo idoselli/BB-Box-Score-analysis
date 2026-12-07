@@ -1,10 +1,9 @@
 # Enable public NIKA sign-in
 
-Status: OAuth routes, PKCE, encrypted server-side sessions and refresh-token locking
-are implemented. Production activation is blocked by account configuration.
-The connected Vercel app returned HTTP 403 when creating production variables
-and listing integrations. No authenticated Vercel CLI credentials are available.
-No production configuration was changed by these failed requests.
+On December 7, 2026, we verified the five Production settings in Vercel,
+confirmed BuzzerBeater lists NIKA as approved, and completed OAuth with the
+owner's account on the main site URL. If a visitor sees a setup message, check
+the exact URL they opened and the settings on the deployment it serves.
 
 ## 1. Register NIKA in BuzzerBeater
 

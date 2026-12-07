@@ -41,14 +41,17 @@ with official scores, field goals and plus/minus. Whole-minute totals must be
 compatible with the floor or ceiling of event minutes. If they differ from
 nearest-minute timing, complete player FG/plus-minus evidence is required;
 clock timing stays unvalidated and displayed totals retain official minutes.
-A discrepancy of a full minute or more still rejects the reconstruction. Exact role
+A discrepancy of a full minute or more still rejects the reconstruction. For
+neutral fixtures, the final play-by-play score can identify the scoreboard sides
+when the home/away labels are missing or reversed. A player substituted out at a
+stoppage can finish a free throw recorded at the same clock. Exact role
 seconds are used only when a unique role assignment also matches the saved
 position minutes. Per-row flags prevent incomplete games from becoming fake
 zero on/off or clutch figures. A failed game no longer erases the valid subset:
-both on/off splits use the same validated games, and an On/off games column
-shows validated games / games played. Partial coverage is highlighted in both
-main tables and the NBA Defense view, preserved in exports, and stated in
-detection evidence. Empty samples say No attempts; unavailable is reserved for
+both on/off splits use the same validated games. The two main tables show
+play-by-play time on and off court, with the game count shown for partial coverage.
+The NBA Defense view shows validated games / games played. Coverage is preserved
+in exports and stated in detection evidence. Empty samples say No attempts; unavailable is reserved for
 missing validation. Clutch plus/minus still requires every contributing game.
 
 The owner supplied the new-site English JSON catalog as well as the old sentence list.

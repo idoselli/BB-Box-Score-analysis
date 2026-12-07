@@ -100,6 +100,48 @@ class ReconstructionTests(unittest.TestCase):
         self.assertIn('home5',result['shots'][1]['defendingLineup'])
         self.assertNotIn('home0',result['shots'][1]['defendingLineup'])
 
+    def test_neutral_match_reconciles_scoreboard_sides_from_final_scores(self):
+        for flags in ((False, False), (False, True)):
+            with self.subTest(flags=flags):
+                events, match, box = fixture()
+                match['teams'][0]['score'] = 3
+                for side, is_home in zip(match['teams'], flags):
+                    side['isHome'] = is_home
+                for event in events[5:]:
+                    event['homePoints'] = 3
+                events[5]['shotType'] = 'WingThree'
+                for line in box['teams'][0]['players'][:5]:
+                    line['plusMinus'] += 1
+                for line in box['teams'][1]['players'][:5]:
+                    line['plusMinus'] -= 1
+                result = analyze_events('test', events, match, box, 'home')['reconstruction']
+                self.assertEqual(result['status'], 'validated', result['reasons'])
+                self.assertEqual(result['players']['home0']['teamOn'], {'a':1, 'm':1})
+                self.assertEqual(result['players']['home0']['teamDefOff'], {'a':1, 'm':1})
+
+    def test_substituted_shooter_can_finish_free_throws_at_the_same_stoppage(self):
+        for clock, status in ((360, 'validated'), (359, 'unavailable')):
+            with self.subTest(clock=clock):
+                events, match, box = fixture()
+                events[7]['player1Id'] = 'home0'
+                events[7]['player2Id'] = 'away0'
+                events[7]['clock'] = clock
+                events[7]['shotResult'] = 'FreeThrowMade'
+                match['teams'][0]['score'] = 3
+                for event in events[7:]:
+                    event['homePoints'] = 3
+                for line in box['teams'][0]['players'][1:]:
+                    line['plusMinus'] += 1
+                for line in box['teams'][1]['players'][:5]:
+                    line['plusMinus'] -= 1
+                result = analyze_events('test', events, match, box, 'home')['reconstruction']
+                self.assertEqual(result['status'], status, result['reasons'])
+                if status == 'validated':
+                    self.assertEqual(result['players']['home0']['teamOn'], {'a':1, 'm':1})
+                    self.assertEqual(result['players']['home0']['teamDefOff'], {'a':1, 'm':1})
+                    self.assertEqual(result['players']['home5']['teamOff'], {'a':1, 'm':1})
+                    self.assertEqual(result['players']['home5']['teamDefOn'], {'a':1, 'm':1})
+
     def test_failed_reanalysis_does_not_publish_stale_lineup_snapshots(self):
         e,m,b=fixture();analyze_events('test',e,m,b,'home')
         b['teams'][0]['players'][0]['plusMinus']=100

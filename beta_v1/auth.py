@@ -165,11 +165,12 @@ def start_authorization(feature: str) -> tuple[str, str]:
     return f"{AUTHORIZE_URL}?{query}", state
 
 
-def exchange_code(code: str, state: str) -> tuple[str, dict[str, Any], str]:
+def take_authorization(state: str) -> dict[str, Any] | None:
     raw = _redis().getdel(_key("oauth", state))
-    if not raw:
-        raise ValueError("This sign-in attempt expired. Please try again.")
-    pending = json.loads(raw)
+    return json.loads(raw) if raw else None
+
+
+def exchange_code(code: str, pending: dict[str, Any]) -> str:
     response = requests.post(
         API_BASE + "/oauth/token",
         data={"grant_type": "authorization_code", "code": code, "redirect_uri": redirect_uri(), "code_verifier": pending["verifier"]},
@@ -191,7 +192,7 @@ def exchange_code(code: str, state: str) -> tuple[str, dict[str, Any], str]:
         "csrf": secrets.token_urlsafe(32),
     }
     save_session(sid, record)
-    return sid, record, pending["feature"]
+    return sid
 
 
 def current_session() -> tuple[V1Client, dict[str, Any]] | None:

@@ -150,12 +150,23 @@ def reconstruct(events, match, box):
     # Track symbolic starting-role identities through substitutions and swaps.
     symbols={pid:pid for ids in starts.values() for pid in ids}
     constraints={};role_seconds=defaultdict(Counter)
-    home=next((str(side.get('teamId')) for side in match.get('teams',[]) if side.get('isHome')),None)
-    away=next((str(side.get('teamId')) for side in match.get('teams',[]) if not side.get('isHome')),None)
-    if {home,away}!=team_ids:
+    sides=match.get('teams',[])
+    expected={str(side.get('teamId')):side.get('score') for side in sides}
+    home=next((str(side.get('teamId')) for side in sides if side.get('isHome') is True),None)
+    away=next((str(side.get('teamId')) for side in sides if side.get('isHome') is False),None)
+    # Neutral fixtures can lack a home flag or list the scoreboard sides in
+    # the opposite order. Match the final event scores to the official teams.
+    final=events[-1].get('homePoints'),events[-1].get('awayPoints')
+    if expected.keys()==team_ids and all(isinstance(score,int) for score in final) and final[0]!=final[1]:
+        event_home=next((team for team,score in expected.items() if score==final[0]),None)
+        event_away=next((team for team,score in expected.items() if score==final[1]),None)
+        if event_home and event_away:
+            home,away=event_home,event_away
+    if expected.keys()!=team_ids or {home,away}!=team_ids:
         result['reasons'].append('Home and away identities could not be reconciled.')
         return result
     elapsed=0;home_score=away_score=0;position_conflict=False;shot_lineups=[]
+    substituted_out={}
     def fail(reason):
         result['reasons'].append(reason)
         return result
@@ -203,11 +214,16 @@ def reconstruct(events, match, box):
             if p1!=p2:
                 active[team].remove(p2);active[team].add(p1)
                 symbols[p1]=symbols.pop(p2)
+                substituted_out[p2]=(period,clock)
         elif kind=='SubstitutionSwap':
             if p1 not in symbols or p2 not in symbols or players[p1][0]!=players[p2][0]:
                 return fail('A position swap has unresolved active players.')
             symbols[p1],symbols[p2]=symbols[p2],symbols[p1]
         elif kind in ACTIVE_EVENTS:
+            # The feed can record the last free throw after the shooter was
+            # replaced at the same stoppage. The substitution still governs field goals.
+            if kind=='FreeThrow' and substituted_out.get(p1)==(period,clock):
+                continue
             for pid in ({p1} if kind=='FreeThrow' else {p1,p2}):
                 if pid in players and pid not in active[players[pid][0]]:
                     return fail('An on-court play references a player outside the reconstructed lineup.')
@@ -226,7 +242,6 @@ def reconstruct(events, match, box):
     if any((line.get('fieldGoalsAttempts') is not None and attempts[pid]!=line['fieldGoalsAttempts']) or
            (line.get('fieldGoals') is not None and makes[pid]!=line['fieldGoals']) for pid,(_,line) in players.items()):
         return fail('Event field-goal totals do not reconcile with the official player lines.')
-    expected={str(side.get('teamId')):side.get('score') for side in match.get('teams',[])}
     if home_score!=expected.get(home) or away_score!=expected.get(away):
         return fail('The final event score differs from the official match score.')
     mismatches=[]

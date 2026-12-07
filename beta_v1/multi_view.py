@@ -105,6 +105,8 @@ def presentation(report):
         reconstructed=event_report.get('reconstruction') or match.get('reconstruction') or {}
         lineup_valid=reconstructed.get('status')=='validated'
         role_valid=lineup_valid and reconstructed.get('positionsValidated',False)
+        stints=reconstructed.get('stints') or []
+        duration=stints[-1]['to'] if lineup_valid and stints else None
         nba_players = {}
         for line in match.get('playerLines', []):
             pid = str((line.get('player') or {}).get('id'))
@@ -128,8 +130,8 @@ def presentation(report):
             row['clutch']['ast']=derived.get('clutchAssists',0)
             row['clutch']['to']=derived.get('clutchTurnovers',0)
             nba_players[pid] = row
-            matchups.setdefault(pid, dict(name=name(pid), playerId=pid, **{key: split() for key in ('defended','openClose','openMid','openThree','openTotal','withPass','withoutPass')}, teamOn=split(), teamOff=split(), lineup_valid=True, onoff_games=0, onoff_total=0, onoff_missing=[]))
-            defenses.setdefault(pid, dict(name=name(pid), playerId=pid, **{key: split() for key in ('defendedTotal','defendedClose','defendedMid','defendedThree')}, teamDefOn=split(), teamDefOff=split(), lineup_valid=True, onoff_games=0, onoff_total=0, onoff_missing=[]))
+            matchups.setdefault(pid, dict(name=name(pid), playerId=pid, **{key: split() for key in ('defended','openClose','openMid','openThree','openTotal','withPass','withoutPass')}, teamOn=split(), teamOff=split(), lineup_valid=True, onoff_games=0, onoff_total=0, onoff_missing=[], onoff_seconds={'on':0,'off':0}))
+            defenses.setdefault(pid, dict(name=name(pid), playerId=pid, **{key: split() for key in ('defendedTotal','defendedClose','defendedMid','defendedThree')}, teamDefOn=split(), teamDefOff=split(), lineup_valid=True, onoff_games=0, onoff_total=0, onoff_missing=[], onoff_seconds={'on':0,'off':0}))
             for store,keys in [(matchups[pid],('teamOn','teamOff')),(defenses[pid],('teamDefOn','teamDefOff'))]:
                 store['lineup_valid'] = store['lineup_valid'] and lineup_valid
                 store['onoff_total'] += 1
@@ -137,6 +139,12 @@ def presentation(report):
                 if not lineup_valid:
                     store['onoff_missing'].append(mid)
                 if lineup_valid:
+                    seconds=derived.get('seconds')
+                    if duration is None or seconds is None:
+                        store['onoff_seconds']=None
+                    elif store['onoff_seconds'] is not None:
+                        store['onoff_seconds']['on']+=seconds
+                        store['onoff_seconds']['off']+=duration-seconds
                     for key in keys:
                         value=derived.get(key) or split()
                         store[key]['a']+=value['a'];store[key]['m']+=value['m']
@@ -261,6 +269,7 @@ def presentation(report):
     for row in matchups.values():
         if not row['onoff_games']:
             row['teamOn']=row['teamOff']=None
+            row['onoff_seconds']=None
         if not known_contest:
             for key in ('defended','openClose','openMid','openThree','openTotal'):
                 row[key] = None
@@ -268,6 +277,7 @@ def presentation(report):
     for row in defenses.values():
         if not row['onoff_games']:
             row['teamDefOn']=row['teamDefOff']=None
+            row['onoff_seconds']=None
         row['total_attempts'] = row['defendedTotal']['a']
         if not known_defense:
             for key in ('defendedTotal','defendedClose','defendedMid','defendedThree'):
@@ -334,7 +344,15 @@ def render_report(report, fields, username=''):
     template = template.replace('item.matches.add(row.matchid);', 'item.matches.add(row.matchid);\n          item.onoff_games+=row.onoff_games||0;\n          for(const flag of ["lineup_valid","assists_valid","turnovers_valid"])item[flag]=item[flag]&&row[flag]===true;')
     template = template.replace('const matchupColumns = [', '''function onoffCoverage(row){return `${row.onoff_games}/${row.onoff_total??row.gp} games`}
       function onoffCoverageHtml(row){return `<span class="onoff-coverage ${row.lineup_valid?'':'partial'}" title="Validated games / games played. Both on/off splits use this same subset.">${onoffCoverage(row)}</span>`}
-      const onoffColumn={key:'onoffCoverage',label:'On/off games',type:'number',get:r=>r.onoff_games};
+      function courtTime(seconds){return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`}
+      function onoffTimeHtml(row){
+        const time=row.onoff_seconds;
+        const label=time?`${courtTime(time.on)} / ${courtTime(time.off)}`:'Unavailable';
+        const partial=row.onoff_games>0&&!row.lineup_valid;
+        const coverage=onoffCoverage(row);
+        return `<span class="onoff-coverage ${row.lineup_valid?'':'partial'}" title="Play-by-play time on and off court. Lineup coverage: ${coverage}.">${label}${partial?` · ${coverage}`:''}</span>`;
+      }
+      const onoffColumn={key:'onoffTime',label:'On / Off time',type:'number',get:r=>r.onoff_seconds?.on};
       const matchupColumns = [''')
     template=template.replace('{ key: "total_attempts", label: "Attempts", type: "number", get: row => row.total_attempts }',
                               'onoffColumn, { key: "total_attempts", label: "Attempts", type: "number", get: row => row.total_attempts }')
@@ -344,7 +362,7 @@ def render_report(report, fields, username=''):
         end=template.index(next_function+'(',start+10)
         segment=template[start:end]
         last_cell='${shotStatHtml(row.withoutPass)}</td>' if function_name=='renderPlayerMatchupTable' else '${defenseStatHtml(row.defendedThree)}</td>'
-        segment=segment.replace(last_cell,last_cell+'<td>${onoffCoverageHtml(row)}</td>')
+        segment=segment.replace(last_cell,last_cell+'<td>${onoffTimeHtml(row)}</td>')
         segment=segment.replace('colspan="10"','colspan="11"').replace('colspan="7"','colspan="8"')
         template=template[:start]+segment+template[end:]
     for prefix in ('On ${formatPctRatio(on)} (${row.teamOn.m}/${row.teamOn.a}), off ${formatPctRatio(off)} (${row.teamOff.m}/${row.teamOff.a})',
@@ -370,8 +388,8 @@ def render_report(report, fields, username=''):
     template = template.replace('Event-derived split based on whether the play-by-play identified a defender on the shot.', 'Defense wrappers name the opposing player; passing wrappers name a teammate. A known passer-only shot has no named primary defender. Unresolved actors are labeled separately.')
     template = template.replace('function playerPassesGlobalFilters(row, attempts = 0, minutes = 0) {', 'function playerPassesGlobalFilters(row, attempts = 0, minutes = 0) {\n        if(!minutes)minutes=data.player_summary.find(p=>p.name===row.name)?.mins||0;')
     template = template.replace('Filters update detailed tables only. Summary and detections stay based on the full aggregate.', 'Result/tactic filters select matches and events. Player and threshold filters select aggregate rows. NBA dashboard filters recalculate its totals; summary and detections use the full aggregate.')
-    template = template.replace('<h2>Player Matchup Overview</h2>', '<h2>Player Matchup Overview</h2><p class="coverage-note">Defenders and passers follow the play-by-play sentence roles. On/off games shows validated games / games played; both FG splits use the same subset. No attempts means an empty sample.</p>')
-    template = template.replace('<h2>Player Defense Overview</h2>', '<h2>Player Defense Overview</h2><p class="coverage-note">On/off games shows validated games / games played; both defense splits use the same subset. Partial coverage is highlighted. Saved API defended totals may cover additional attempts.</p>')
+    template = template.replace('<h2>Player Matchup Overview</h2>', '<h2>Player Matchup Overview</h2><p class="coverage-note">Team FG On and Off show your team’s shooting during the player’s time on the court and on the bench. Time comes from the play-by-play clock.</p>')
+    template = template.replace('<h2>Player Defense Overview</h2>', '<h2>Player Defense Overview</h2><p class="coverage-note">Team Def On and Off show how often the opponent missed during the player’s time on the court and on the bench. Time comes from the play-by-play clock.</p>')
     template = template.replace('<h2>Defended Shot Log</h2>', '<h2>Defended Shot Log</h2><p class="coverage-note">Includes selected-team defenders from direct API fields or reconstructed play-by-play roles. The all-shot log retains the attribution source.</p>')
     template = template.replace('These filters apply only to this NBA-style dashboard. Estimated and proxy metrics are labeled in the glossary.', 'These filters apply only to this NBA-style dashboard. On/off and clutch roles appear only when their reconstruction reconciles with official statistics. Event coverage: {{ source_report.eventCoverageGames or 0 }}/{{ source_report.usedMatches }} games. Estimates and proxies are labeled in the glossary.')
     template = template.replace('Findings favor large percentage swings', 'On/off findings use validated reconstructed lineups. Findings favor large percentage swings')

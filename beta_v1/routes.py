@@ -10,12 +10,14 @@ from typing import Any
 from uuid import UUID
 
 from flask import Blueprint, abort, jsonify, make_response, redirect, render_template, request, url_for
+from requests import RequestException
 
 from . import auth, demo, market, reports, tracker
 from .api import V1ApiError, V1Client, segment
 
 
 beta_bp = Blueprint("beta_v1", __name__, url_prefix="/beta", template_folder="templates")
+OAUTH_SETUP_MESSAGE = "BuzzerBeater sign-in is unavailable on this deployment. Ask the Nika site owner to check the sign-in settings."
 
 
 def _publication_enabled() -> bool:
@@ -64,7 +66,7 @@ def home():
 def _home_response(error: str = ""):
     _, record, _ = _connection()
     login_csrf = secrets.token_urlsafe(32)
-    response = make_response(render_template("beta/home.html", connected=record is not None, me=(record or {}).get("me", {}), csrf=(record or {}).get("csrf", ""), configured=auth.configured(), token_signin_available=auth.token_signin_available(), login_csrf=login_csrf, error=error))
+    response = make_response(render_template("beta/home.html", connected=record is not None, me=(record or {}).get("me", {}), csrf=(record or {}).get("csrf", ""), configured=auth.configured(), token_signin_available=auth.token_signin_available(), login_csrf=login_csrf, error=error, oauth_setup_message=OAUTH_SETUP_MESSAGE))
     response.set_cookie("bb_beta_login_csrf", login_csrf, max_age=600, path="/beta", httponly=True, secure=auth.cookie_secure(), samesite="Strict")
     return response
 
@@ -95,13 +97,28 @@ def no_store_beta(response):
     return response
 
 
+def _oauth_problem(title, message, status, *, retry_feature=None, clear_state=False):
+    response = make_response(render_template("beta/message.html", title=title, message=message,
+                                             retry_feature=retry_feature, oauth_problem=True), status)
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if clear_state:
+        response.delete_cookie("bb_beta_oauth_state", path="/beta")
+    return response
+
+
 @beta_bp.get("/oauth/start")
 def oauth_start():
     feature = request.args.get("feature", "public")
+    if feature not in auth.FEATURE_SCOPES:
+        return _oauth_problem("Sign-in unavailable", "This sign-in option is unavailable.", 400)
+    if not auth.configured():
+        return _oauth_problem("Sign-in unavailable", OAUTH_SETUP_MESSAGE, 503)
+    from redis.exceptions import RedisError
     try:
         url, state = auth.start_authorization(feature)
-    except (RuntimeError, ValueError) as exc:
-        return render_template("beta/message.html", title="Sign-in unavailable", message=str(exc)), 503
+    except (RedisError, ValueError):
+        return _oauth_problem("Sign-in temporarily unavailable", "Nika could not start sign-in. Try again shortly.",
+                              503, retry_feature=feature)
     response = make_response(redirect(url))
     response.set_cookie("bb_beta_oauth_state", state, max_age=600, path="/beta", httponly=True, secure=auth.cookie_secure(), samesite="Lax")
     return response
@@ -109,19 +126,38 @@ def oauth_start():
 
 @beta_bp.get("/oauth/callback")
 def oauth_callback():
+    if not auth.configured():
+        return _oauth_problem("Sign-in unavailable", OAUTH_SETUP_MESSAGE, 503)
     state = request.args.get("state", "")
     if not state or state != request.cookies.get("bb_beta_oauth_state"):
-        abort(400, "The sign-in state did not match this browser.")
+        return _oauth_problem("Sign-in attempt expired", "Start a new sign-in in this browser.",
+                              400, retry_feature="public")
+    from redis.exceptions import RedisError
+    try:
+        pending = auth.take_authorization(state)
+    except (RedisError, ValueError):
+        return _oauth_problem("Sign-in temporarily unavailable", "Nika could not resume sign-in. Try again shortly.",
+                              503, retry_feature="public", clear_state=True)
+    if not pending:
+        return _oauth_problem("Sign-in attempt expired", "Start a new sign-in in this browser.",
+                              400, retry_feature="public", clear_state=True)
+    feature = pending["feature"]
     if request.args.get("error"):
-        return render_template("beta/message.html", title="Sign-in cancelled", message="BuzzerBeater did not grant access."), 403
+        return _oauth_problem("Sign-in cancelled", "BuzzerBeater did not grant access.",
+                              403, retry_feature=feature, clear_state=True)
     code = request.args.get("code", "")
     if not code:
-        abort(400, "The sign-in response had no code.")
+        return _oauth_problem("Sign-in failed", "BuzzerBeater returned an incomplete sign-in response.",
+                              400, retry_feature=feature, clear_state=True)
     try:
         old_sid = auth.sid_from_request()
-        sid, _, feature = auth.exchange_code(code, state)
-    except (ValueError, V1ApiError) as exc:
-        return render_template("beta/message.html", title="Sign-in failed", message=str(exc)), 400
+        sid = auth.exchange_code(code, pending)
+    except (RedisError, RequestException):
+        return _oauth_problem("Sign-in temporarily unavailable", "Nika could not complete sign-in. Try again shortly.",
+                              503, retry_feature=feature, clear_state=True)
+    except (ValueError, V1ApiError):
+        return _oauth_problem("Sign-in failed", "BuzzerBeater could not complete sign-in.",
+                              400, retry_feature=feature, clear_state=True)
     target = {"market": "beta_v1.market_page", "training": "beta_v1.training_page"}.get(feature, "beta_v1.home")
     response = make_response(redirect(url_for(target)))
     if old_sid and old_sid != sid:
